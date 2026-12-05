@@ -1,0 +1,477 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineFlix - A Velha Guarda</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080808;
+            color: white;
+        }
+
+        /* MENU */
+
+        header {
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0b0b0b;
+            border-bottom: 1px solid #292929;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 3px;
+        }
+
+        .logo span {
+            color: #e50914;
+            text-shadow: 0 0 15px #e50914;
+        }
+
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #e50914;
+        }
+
+        /* APRESENTAÇÃO */
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 8%;
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(circle at center,
+                #521015 0%,
+                #20090b 35%,
+                #080808 75%);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: #e50914;
+            filter: blur(180px);
+            opacity: .15;
+        }
+
+        .conteudo {
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+            animation: aparecer 1.2s ease;
+        }
+
+        .etiqueta {
+            color: #ff3545;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: clamp(35px, 5vw, 62px);
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+
+        h1 span {
+            color: #e50914;
+            text-shadow: 0 0 20px #e5091477;
+        }
+
+        .descricao {
+            color: #bbb;
+            font-size: 18px;
+            line-height: 1.9;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .botao {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 16px 32px;
+            background: #e50914;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: .4s;
+            box-shadow: 0 0 20px #e5091444;
+        }
+
+        .botao:hover {
+            background: white;
+            color: #e50914;
+            transform: translateY(-5px);
+        }
+
+        /* NOSTALGIA */
+
+        .nostalgia {
+            padding: 90px 8%;
+            text-align: center;
+            background: #0d0d0d;
+        }
+
+        .nostalgia h2 {
+            font-size: 36px;
+            margin-bottom: 25px;
+        }
+
+        .nostalgia h2 span {
+            color: #e50914;
+        }
+
+        .nostalgia p {
+            color: #aaa;
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        /* CARTÕES */
+
+        .memorias {
+            padding: 80px 8%;
+        }
+
+        .titulo {
+            font-size: 32px;
+            margin-bottom: 40px;
+            border-left: 5px solid #e50914;
+            padding-left: 15px;
+        }
+
+        .titulo span {
+            color: #e50914;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,
+                minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #151515;
+            padding: 35px 25px;
+            border: 1px solid #292929;
+            border-radius: 12px;
+            text-align: center;
+            transition: .4s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #e50914;
+            box-shadow: 0 10px 30px #e5091422;
+        }
+
+        .icone {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            color: #e50914;
+            margin-bottom: 15px;
+            font-size: 21px;
+        }
+
+        .card p {
+            color: #aaa;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* FRASE FINAL */
+
+        .final {
+            padding: 100px 8%;
+            text-align: center;
+            background: linear-gradient(
+                120deg, #1b0507, #080808, #1b0507
+            );
+        }
+
+        .final h2 {
+            font-size: clamp(30px, 5vw, 48px);
+            margin-bottom: 25px;
+        }
+
+        .final h2 span {
+            color: #e50914;
+        }
+
+        .final p {
+            color: #aaa;
+            max-width: 650px;
+            margin: auto;
+            line-height: 1.9;
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            padding: 30px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #292929;
+            font-size: 13px;
+        }
+
+        footer strong {
+            color: #e50914;
+        }
+
+        /* ANIMAÇÃO */
+
+        @keyframes aparecer {
+
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 650px) {
+
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav a {
+                margin: 0 8px;
+                font-size: 12px;
+            }
+
+            .hero {
+                padding: 70px 6%;
+            }
+
+            .descricao {
+                font-size: 16px;
+            }
+
+            .memorias {
+                padding: 60px 6%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- MENU -->
+
+    <header>
+
+        <div class="logo">
+            CINE<span>FLIX</span>
+        </div>
+
+        <nav>
+            <a href="#inicio">INÍCIO</a>
+            <a href="#nostalgia">NOSTALGIA</a>
+            <a href="#memorias">LEMBRANÇAS</a>
+        </nav>
+
+    </header>
+
+    <!-- APRESENTAÇÃO -->
+
+    <section class="hero" id="inicio">
+
+        <div class="conteudo">
+
+            <div class="etiqueta">
+                UMA VIAGEM AO PASSADO
+            </div>
+
+            <h1>
+                Algumas histórias merecem
+                <span>ser eternas.</span>
+            </h1>
+
+            <p class="descricao">
+
+                Buscamos formas de resgatar a velha guarda
+                dos filmes, aqueles que tornaram nossas
+                infâncias tão fantasiosas e especiais.
+
+                Crescemos assistindo a filmes. Isso faz parte
+                das nossas melhores lembranças. Porém, essa
+                cultura corre o risco de ser esquecida pelas
+                novas gerações.
+
+                Com o CineFlix, queremos trazer de volta
+                a magia dos grandes cinemas.
+
+            </p>
+
+            <a href="#nostalgia" class="botao">
+                REVIVER MEMÓRIAS ↓
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- NOSTALGIA -->
+
+    <section class="nostalgia" id="nostalgia">
+
+        <h2>
+            O TEMPO PASSA, MAS A <span>MAGIA FICA.</span>
+        </h2>
+
+        <p>
+
+            Quem nunca se emocionou com uma história,
+            imaginou viver uma aventura ou ficou encantado
+            com um universo criado pelo cinema?
+
+            Os filmes antigos não são apenas produções
+            esquecidas. São pedaços da história, responsáveis
+            por criar memórias e marcar gerações inteiras.
+
+            Nossa missão é garantir que essas histórias
+            continuem vivas.
+
+        </p>
+
+    </section>
+
+    <!-- LEMBRANÇAS -->
+
+    <section class="memorias" id="memorias">
+
+        <h2 class="titulo">
+            O QUE QUEREMOS <span>RESGATAR?</span>
+        </h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <div class="icone">🎞️</div>
+
+                <h3>Clássicos</h3>
+
+                <p>
+                    Filmes que marcaram época e ajudaram
+                    a construir a história do cinema.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icone">🌟</div>
+
+                <h3>Infância</h3>
+
+                <p>
+                    Histórias que despertaram nossa
+                    imaginação e fizeram parte
+                    de momentos especiais.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="icone">🎬</div>
+
+                <h3>Cultura</h3>
+
+                <p>
+                    Valorizar a arte cinematográfica
+                    e apresentar grandes produções
+                    às novas gerações.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FINAL -->
+
+    <section class="final">
+
+        <h2>
+            NÃO DEIXE A <span>MAGIA MORRER.</span>
+        </h2>
+
+        <p>
+            O passado construiu histórias incríveis.
+            O presente pode mantê-las vivas.
+
+            CineFlix: resgatando emoções,
+            preservando memórias e conectando gerações.
+        </p>
+
+    </section>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        © 2026 <strong>CINEFLIX</strong> -
+        O passado e o futuro do cinema em um só lugar.
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,543 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineFlix | Em breve...</title>
+
+    <style>
+
+        /* CONFIGURAÇÕES GERAIS */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #080808;
+            color: white;
+            font-family: Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        :root {
+            --vermelho: #e50914;
+            --preto: #080808;
+            --cinza: #171717;
+            --branco: #ffffff;
+        }
+
+
+        /* CABEÇALHO */
+
+        header {
+            background-color: #101010;
+            padding: 25px 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            border-bottom: 2px solid var(--vermelho);
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: var(--vermelho);
+        }
+
+        .frase-header {
+            color: #aaaaaa;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+
+        /* BANNER PRINCIPAL */
+
+        .banner {
+            min-height: 650px;
+            padding: 100px 12%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+
+            background:
+                radial-gradient(
+                    circle,
+                    #3a0000 0%,
+                    #160000 35%,
+                    #080808 75%
+                );
+        }
+
+        .conteudo {
+            max-width: 950px;
+        }
+
+        .subtitulo {
+            display: block;
+            color: var(--vermelho);
+
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 5px;
+
+            margin-bottom: 30px;
+        }
+
+        .banner h1 {
+            font-size: 55px;
+            line-height: 1.3;
+            margin-bottom: 35px;
+        }
+
+        .banner h1 span {
+            color: var(--vermelho);
+        }
+
+        .banner p {
+            color: #cccccc;
+            font-size: 19px;
+            line-height: 1.9;
+        }
+
+
+        /* SEÇÃO DO PROBLEMA */
+
+        .problema {
+            padding: 90px 12%;
+            background-color: #111111;
+            text-align: center;
+        }
+
+        .titulo {
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        .titulo span {
+            color: var(--vermelho);
+        }
+
+        .problema-conteudo {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .problema p {
+            color: #cccccc;
+            font-size: 17px;
+            margin-bottom: 25px;
+        }
+
+
+        /* DIFICULDADES */
+
+        .dificuldades {
+            padding: 90px 10%;
+            background-color: #080808;
+        }
+
+        .grade {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 45px;
+        }
+
+        .card {
+            background-color: #171717;
+            padding: 35px 25px;
+
+            border-top: 3px solid var(--vermelho);
+            border-radius: 6px;
+
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            background-color: #202020;
+        }
+
+        .card h3 {
+            color: var(--vermelho);
+            font-size: 20px;
+            margin-bottom: 18px;
+        }
+
+        .card p {
+            color: #bbbbbb;
+            font-size: 15px;
+        }
+
+
+        /* A SOLUÇÃO */
+
+        .solucao {
+            padding: 100px 12%;
+            text-align: center;
+
+            background:
+                linear-gradient(135deg, #200000, #080808 75%);
+        }
+
+        .solucao h2 {
+            font-size: 40px;
+            margin-bottom: 25px;
+        }
+
+        .solucao h2 span {
+            color: var(--vermelho);
+        }
+
+        .solucao p {
+            max-width: 850px;
+            margin: auto;
+
+            color: #cccccc;
+            font-size: 17px;
+            line-height: 1.9;
+        }
+
+
+        /* SUSPENSE FINAL */
+
+        .suspense {
+            padding: 110px 10%;
+            text-align: center;
+            background-color: #111111;
+        }
+
+        .suspense h2 {
+            font-size: 48px;
+            margin-bottom: 25px;
+        }
+
+        .suspense h2 span {
+            color: var(--vermelho);
+        }
+
+        .suspense p {
+            color: #aaaaaa;
+            font-size: 17px;
+            margin-bottom: 35px;
+        }
+
+        .destaque {
+            display: inline-block;
+
+            border: 1px solid var(--vermelho);
+            padding: 18px 40px;
+
+            color: var(--vermelho);
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 4px;
+
+            border-radius: 4px;
+        }
+
+
+        /* RODAPÉ */
+
+        footer {
+            background-color: #050505;
+            padding: 35px 20px;
+
+            text-align: center;
+            border-top: 2px solid var(--vermelho);
+        }
+
+        footer p {
+            color: #888888;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 750px) {
+
+            header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .banner {
+                padding: 80px 7%;
+                min-height: 550px;
+            }
+
+            .banner h1 {
+                font-size: 37px;
+            }
+
+            .banner p {
+                font-size: 16px;
+            }
+
+            section {
+                padding: 70px 7%;
+            }
+
+            .grade {
+                grid-template-columns: 1fr;
+            }
+
+            .titulo {
+                font-size: 27px;
+            }
+
+            .solucao h2 {
+                font-size: 30px;
+            }
+
+            .suspense h2 {
+                font-size: 35px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- CABEÇALHO -->
+
+    <header>
+
+        <div class="logo">
+            CINE<span>FLIX</span>
+        </div>
+
+        <div class="frase-header">
+            UMA NOVA EXPERIÊNCIA ESTÁ CHEGANDO
+        </div>
+
+    </header>
+
+
+    <main>
+
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="banner">
+
+            <div class="conteudo">
+
+                <span class="subtitulo">
+                    O FUTURO ESTÁ MAIS PERTO DO QUE VOCÊ IMAGINA
+                </span>
+
+                <h1>
+                    E SE EU TE DISSER QUE
+                    <span>TUDO ISSO ESTÁ PRESTES A MUDAR?</span>
+                </h1>
+
+                <p>
+                    Como você iria reagir ao descobrir que
+                    encontrar seus filmes favoritos pode deixar
+                    de ser uma tarefa complicada?
+
+                    Prepare-se, porque uma nova possibilidade
+                    está prestes a surgir.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- O PROBLEMA -->
+
+        <section class="problema">
+
+            <h2 class="titulo">
+                UM PROBLEMA QUE MUITOS <span>CONHECEM</span>
+            </h2>
+
+            <div class="problema-conteudo">
+
+                <p>
+                    Muitas pessoas recorrem a sites piratas
+                    para assistir a filmes antigos ou novos.
+                    Mas por que isso acontece?
+                </p>
+
+                <p>
+                    Atualmente, existem diversas plataformas
+                    de streaming, cada uma com seu próprio
+                    catálogo. Entretanto, nem todos os filmes
+                    estão disponíveis na plataforma que você
+                    assina ou procura.
+                </p>
+
+                <p>
+                    Isso faz com que encontrar uma produção
+                    específica se torne uma verdadeira busca,
+                    especialmente quando queremos rever
+                    aquele filme que marcou nossa infância.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- DIFICULDADES -->
+
+        <section class="dificuldades">
+
+            <h2 class="titulo" style="text-align: center;">
+                POR QUE É TÃO DIFÍCIL <span>ENCONTRAR FILMES?</span>
+            </h2>
+
+            <div class="grade">
+
+                <div class="card">
+
+                    <h3>Catálogos separados</h3>
+
+                    <p>
+                        Cada serviço possui suas próprias
+                        produções e contratos de distribuição.
+                        Um filme disponível em uma plataforma
+                        pode não estar em outra.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Assinaturas diferentes</h3>
+
+                    <p>
+                        Para acompanhar diferentes produções,
+                        muitas vezes o usuário precisa contratar
+                        vários serviços, aumentando seus gastos
+                        mensais.
+                    </p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Busca complicada</h3>
+
+                    <p>
+                        Encontrar um filme específico pode
+                        exigir pesquisas em diversos sites,
+                        tornando a experiência cansativa
+                        e pouco prática.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- A SOLUÇÃO -->
+
+        <section class="solucao">
+
+            <span class="subtitulo">
+                UMA NOVA POSSIBILIDADE
+            </span>
+
+            <h2>
+                NÓS TEMOS UMA <span>SOLUÇÃO.</span>
+            </h2>
+
+            <p>
+                Imagine ter uma maneira mais simples de
+                descobrir onde encontrar seus filmes favoritos,
+                sem precisar procurar manualmente em diversos
+                serviços e catálogos.
+
+                Uma proposta pensada para facilitar sua busca,
+                valorizar o cinema e aproximar você das histórias
+                que deseja assistir.
+
+                É exatamente essa experiência que queremos
+                apresentar.
+            </p>
+
+        </section>
+
+
+        <!-- SUSPENSE -->
+
+        <section class="suspense">
+
+            <span class="subtitulo">
+                ESTÁ CHEGANDO...
+            </span>
+
+            <h2>
+                A RESPOSTA ESTÁ <span>MAIS PERTO.</span>
+            </h2>
+
+            <p>
+                Chega de procurar sem saber onde encontrar.
+                Prepare-se para conhecer uma nova maneira
+                de explorar o universo cinematográfico.
+            </p>
+
+            <div class="destaque">
+                EM BREVE...
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <div class="logo">
+            CINE<span>FLIX</span>
+        </div>
+
+        <p>
+            O próximo capítulo da sua experiência cinematográfica.
+        </p>
+
+        <p>
+            © 2026 CineFlix - Projeto acadêmico.
+        </p>
+
+    </footer>
+
+
+</body>
+
+</html>

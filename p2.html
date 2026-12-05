@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineFlix - Filmes</title>
+
+    <style>
+
+        /* CONFIGURAÇÕES GERAIS */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #141414;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* CABEÇALHO */
+
+        .header {
+            background-color: #1f1f1f;
+            padding: 20px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: red;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* MENU */
+
+        .menu {
+            display: flex;
+            gap: 25px;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            color: red;
+        }
+
+        /* BANNER */
+
+        .banner {
+            background-color: #333;
+            padding: 70px 30px;
+            text-align: center;
+        }
+
+        .banner h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .banner p {
+            font-size: 18px;
+            color: #cccccc;
+        }
+
+        .banner a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+
+            background-color: red;
+            color: white;
+            text-decoration: none;
+
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .banner a:hover {
+            background-color: darkred;
+        }
+
+        /* CONTAINER DOS FILMES */
+
+        .container-filmes {
+            padding: 35px;
+        }
+
+        .container-filmes h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        /* LISTA DE FILMES */
+
+        .lista-filmes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        /* CARD DOS FILMES */
+
+        .filme {
+            background-color: #252525;
+
+            width: 220px;
+            padding: 15px;
+
+            border-radius: 10px;
+            text-align: center;
+
+            transition: 0.3s;
+        }
+
+        .filme:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.2);
+        }
+
+        .filme img {
+            width: 100%;
+            height: 260px;
+
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .filme h3 {
+            margin-top: 15px;
+            font-size: 18px;
+        }
+
+        .filme p {
+            color: #cccccc;
+            margin-top: 8px;
+            font-size: 14px;
+        }
+
+        /* BOTÃO HYPERLINK */
+
+        .btn-assistir {
+            display: inline-block;
+
+            background-color: red;
+            color: white;
+
+            text-decoration: none;
+
+            padding: 10px 20px;
+            margin-top: 15px;
+
+            border-radius: 5px;
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+        .btn-assistir:hover {
+            background-color: darkred;
+            transform: scale(1.05);
+        }
+
+        /* RODAPÉ */
+
+        .footer {
+            background-color: #1f1f1f;
+            text-align: center;
+
+            padding: 25px;
+            margin-top: 40px;
+
+            color: #aaaaaa;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 600px) {
+
+            .header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .menu {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .banner h2 {
+                font-size: 28px;
+            }
+
+            .container-filmes {
+                padding: 20px;
+            }
+
+            .lista-filmes {
+                justify-content: center;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <div class="header">
+
+        <div class="logo">
+            CineFlix
+        </div>
+
+        <!-- MENU DE NAVEGAÇÃO -->
+
+        <div class="menu">
+
+            <a href="index.html">Início</a>
+
+            <a href="filmes.html">Filmes</a>
+
+            <a href="categorias.html">Categorias</a>
+
+            <a href="login.html">Login</a>
+
+        </div>
+
+    </div>
+
+    <!-- BANNER PRINCIPAL -->
+
+    <div class="banner">
+
+        <h2>Bem-vindo ao CineFlix</h2>
+
+        <p>
+            Descubra os melhores filmes para assistir!
+        </p>
+
+        <a href="#filmes">
+            Explorar filmes
+        </a>
+
+    </div>
+
+    <!-- ÁREA DOS FILMES -->
+
+    <div class="container-filmes" id="filmes">
+
+        <h2>Filmes em destaque</h2>
+
+        <div class="lista-filmes">
+
+            <!-- FILME 1 -->
+
+            <div class="filme">
+
+                <img
+                    src="https://img.freepik.com/fotos-premium/visual-de-uma-interface-de-servico-de-streaming-exibindo-programas-e-filmes-populares_1314467-20078.jpg"
+                    alt="Filme de Ação">
+
+                <h3>Visão para o futuro</h3>
+
+                <p>Futuramente</p>
+
+                <a href="burritos1.html" class="btn-assistir">
+                    Assistir
+                </a>
+
+            </div>
+
+            <!-- FILME 2 -->
+
+             <div class="filme">
+
+                <img
+                    src="cineminha.project.webp"
+                    alt="Filme de Ação">
+
+                <h3>Um sonho possível?</h3>
+
+                <p>Futuramente</p>
+
+                <a href="burritos2.html" class="btn-assistir">
+                    Assistir
+                </a>
+
+            </div>
+
+            <!-- FILME 3 -->
+
+            <div class="filme">
+
+                <img
+                    src="oscar.project.webp"
+                    alt="Filme de Comédia">
+
+                <h3>Salvação?</h3>
+
+                <p>É possivel?</p>
+
+                <a href="burritos3.html" class="btn-assistir">
+                    Assistir
+                </a>
+
+            </div>
+
+            <!-- FILME 4 -->
+             <div class="filme">
+
+                <img
+                    src="space.project.jpg"
+                    alt="Filme de Ação">
+
+                <h3>Solução</h3>
+
+                <p>Futuramente</p>
+
+                <a href="burritos3.html" class="btn-assistir">
+                    Assistir
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RODAPÉ -->
+
+    <div class="footer">
+
+        <p>
+            © 2026 CineFlix - Todos os direitos reservados.
+        </p>
+
+    </div>
+
+</body>
+
+</html>

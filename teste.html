@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineFlix - Filmes</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #141414;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Cabeçalho */
+        .header {
+            background-color: #1f1f1f;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: red;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .menu a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        /* Banner principal */
+        .banner {
+            background-color: #333;
+            padding: 60px 30px;
+            text-align: center;
+        }
+
+        .banner h2 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .banner p {
+            font-size: 18px;
+        }
+
+        /* Área dos filmes */
+        .container-filmes {
+            padding: 30px;
+        }
+
+        .container-filmes h2 {
+            margin-bottom: 20px;
+        }
+
+        .lista-filmes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* Div de cada filme */
+        .filme {
+            background-color: #252525;
+            width: 200px;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .filme img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .filme h3 {
+            margin-top: 10px;
+        }
+
+        .filme p {
+            color: #cccccc;
+            margin-top: 5px;
+        }
+
+        .filme button {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 10px;
+            margin-top: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        /* Rodapé */
+        .footer {
+            background-color: #1f1f1f;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Cabeçalho -->
+    <div class="header">
+        <div class="logo">
+            CineFlix
+        </div>
+
+        <div class="menu">
+            <a href="#">Início</a>
+            <a href="#">Filmes</a>
+            <a href="#">Categorias</a>
+        </div>
+    </div>
+
+    <!-- Banner -->
+    <div class="banner">
+        <h2>Bem-vindo ao CineFlix</h2>
+        <p>Descubra os melhores filmes para assistir!</p>
+    </div>
+
+    <!-- Filmes -->
+    <div class="container-filmes">
+
+        <h2>Filmes em destaque</h2>
+
+        <div class="lista-filmes">
+
+            <div class="filme">
+                <img src="https://placehold.co/200x250?text=Filme+1" alt="Filme 1">
+                <h3>Filme de Ação</h3>
+                <p>Ação e aventura</p>
+                <button>Assistir</button>
+            </div>
+
+            <div class="filme">
+                <img src="https://placehold.co/200x250?text=Filme+2" alt="Filme 2">
+                <h3>Filme de Terror</h3>
+                <p>Suspense e medo</p>
+                <button>Assistir</button>
+            </div>
+
+            <div class="filme">
+                <img src="https://placehold.co/200x250?text=Filme+3" alt="Filme 3">
+                <h3>Filme de Comédia</h3>
+                <p>Humor e diversão</p>
+                <button>Assistir</button>
+            </div>
+
+            <div class="filme">
+                <img src="https://placehold.co/200x250?text=Filme+4" alt="Filme 4">
+                <h3>Filme de Ficção</h3>
+                <p>Universo e tecnologia</p>
+                <button>Assistir</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <div class="footer">
+        <p>© 2026 CineFlix - Todos os direitos reservados</p>
+    </div>
+
+</body>
+</html>

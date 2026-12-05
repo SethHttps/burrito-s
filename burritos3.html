@@ -1,0 +1,170 @@
+ 
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineFlix - Nossa Ideia</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #080808;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 25px 8%;
+            border-bottom: 1px solid #292929;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: #e50914;
+        }
+
+        main {
+            min-height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 70px 8%;
+            background:
+                radial-gradient(circle at center, #351010 0%, #151010 35%, #080808 75%);
+        }
+
+        .conteudo {
+            max-width: 900px;
+            text-align: center;
+        }
+
+        .etiqueta {
+            color: #e50914;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 55px);
+            line-height: 1.2;
+            margin-bottom: 30px;
+        }
+
+        h1 span {
+            color: #e50914;
+        }
+
+        .descricao {
+            font-size: 19px;
+            color: #c5c5c5;
+            line-height: 1.8;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .destaque {
+            margin-top: 55px;
+            padding: 30px;
+            border: 1px solid #4b2020;
+            border-radius: 12px;
+            background: rgba(20, 20, 20, 0.8);
+        }
+
+        .destaque h2 {
+            color: #e50914;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .destaque p {
+            color: #bdbdbd;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #666666;
+            border-top: 1px solid #292929;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                text-align: center;
+            }
+
+            main {
+                padding: 50px 6%;
+            }
+
+            .descricao {
+                font-size: 16px;
+            }
+
+            .destaque {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">CINE<span>FLIX</span></div>
+    </header>
+
+    <main>
+        <div class="conteudo">
+
+            <div class="etiqueta">Uma nova ideia para o cinema</div>
+
+            <h1>
+                Como você reagiria a uma ideia ousada em relação aos filmes?
+                <span>Que tal resgatar sua essência?</span>
+            </h1>
+
+            <p class="descricao">
+                Eu apresento minha ideia a vocês: a salvação dos filmes.
+                Um lugar onde todos possam buscar seus filmes favoritos,
+                independentemente da época em que foram lançados.
+            </p>
+
+            <section class="destaque">
+                <h2>O cinema não tem época para ser especial.</h2>
+
+                <p>
+                    Grandes histórias não deveriam ser esquecidas com o passar
+                    dos anos. Nossa proposta é valorizar tanto os clássicos que
+                    marcaram gerações quanto os lançamentos que ainda estão
+                    conquistando o público.
+                </p>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        © 2026 CineFlix - O passado e o futuro do cinema em um só lugar.
+    </footer>
+
+</body>
+</html>

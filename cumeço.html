@@ -1,0 +1,362 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CineFlix - Login</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #141414;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* CABEÇALHO */
+
+        .header {
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #1f1f1f;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: red;
+            letter-spacing: 2px;
+        }
+
+        .header a {
+            text-decoration: none;
+            color: white;
+        }
+
+        .header a:hover {
+            color: red;
+        }
+
+        /* FUNDO */
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 85vh;
+            padding: 30px;
+
+            background: radial-gradient(
+                circle at center,
+                #3b0808 0%,
+                #141414 65%
+            );
+        }
+
+        /* CAIXA LOGIN */
+
+        .login-box {
+            width: 400px;
+            background-color: #202020;
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid #3a3a3a;
+
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.15);
+        }
+
+        .login-box h1 {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .login-box h1 span {
+            color: red;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #aaaaaa;
+            margin-bottom: 30px;
+        }
+
+        /* CAMPOS */
+
+        .campo {
+            margin-bottom: 20px;
+        }
+
+        .campo label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 14px;
+
+            background-color: #141414;
+            border: 1px solid #444;
+            border-radius: 8px;
+
+            color: white;
+            font-size: 15px;
+
+            outline: none;
+        }
+
+        .campo input:focus {
+            border-color: red;
+            box-shadow: 0 0 8px rgba(255, 0, 0, 0.3);
+        }
+
+        /* OPÇÕES */
+
+        .opcoes {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .opcoes a {
+            color: red;
+            text-decoration: none;
+        }
+
+        .opcoes a:hover {
+            text-decoration: underline;
+        }
+
+        /* BOTÃO */
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+
+            background-color: red;
+            border: none;
+            border-radius: 8px;
+
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-login:hover {
+            background-color: darkred;
+            transform: scale(1.02);
+        }
+
+        /* CADASTRO */
+
+        .cadastro {
+            text-align: center;
+            margin-top: 25px;
+
+            font-size: 14px;
+            color: #aaaaaa;
+        }
+
+        .cadastro a {
+            color: red;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* RODAPÉ */
+
+        .footer {
+            background-color: #1f1f1f;
+            text-align: center;
+            padding: 20px;
+
+            color: #777;
+            font-size: 13px;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 500px) {
+
+            .header {
+                padding: 20px;
+            }
+
+            .login-box {
+                width: 100%;
+                padding: 25px;
+            }
+
+            .logo {
+                font-size: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <div class="header">
+
+        <div class="logo">
+            CineFlix
+        </div>
+
+        <a href="index.html">
+            Voltar ao início
+        </a>
+
+    </div>
+
+    <!-- CONTAINER LOGIN -->
+
+    <div class="container">
+
+        <div class="login-box">
+
+            <h1>Bem-vindo ao <span>CineFlix</span></h1>
+
+            <p class="subtitulo">
+                Entre para descobrir seu próximo filme favorito.
+            </p>
+
+            <!-- FORMULÁRIO -->
+
+            <form onsubmit="redirecionar(event)">
+
+                <div class="campo">
+
+                    <label for="email">
+                        E-mail
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Digite seu e-mail"
+                        required
+                    >
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="senha">
+                        Senha
+                    </label>
+
+                    <input
+                        type="password"
+                        id="senha"
+                        placeholder="Digite sua senha"
+                        minlength="4"
+                        required
+                    >
+
+                </div>
+
+                <div class="opcoes">
+
+                    <label>
+                        <input type="checkbox">
+                        Lembrar de mim
+                    </label>
+
+                    <a href="#" onclick="esqueciSenha(event)">
+                        Esqueci a senha
+                    </a>
+
+                </div>
+
+                <button type="submit" class="btn-login">
+                    ENTRAR
+                </button>
+
+            </form>
+
+            <div class="cadastro">
+
+                <p>
+                    Ainda não tem uma conta?
+                </p>
+
+                <a href="cadastro.html">
+                    Criar conta
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RODAPÉ -->
+
+    <div class="footer">
+
+        <p>
+            © 2026 CineFlix - Sua experiência cinematográfica.
+        </p>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function redirecionar(event) {
+
+            event.preventDefault();
+
+            let email = document.getElementById("email").value;
+            let senha = document.getElementById("senha").value;
+
+            if (email !== "" && senha.length >= 4) {
+
+                // DIRECIONAMENTO PARA OUTRO SITE
+
+                window.location.href = "teste1945.html";
+
+            }
+
+        }
+
+        function esqueciSenha(event) {
+
+            event.preventDefault();
+
+            alert("A recuperação de senha não está disponível.");
+
+        }
+
+    </script>
+
+</body>
+
+</html>
